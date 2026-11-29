@@ -1,43 +1,46 @@
 export default async function handler(req, res) {
-    const send = (status, data) => {
-        res.setHeader(
-            "Content-Type",
-            "application/json; charset=utf-8"
-        );
-        res.setHeader("Cache-Control", "no-store");
-
-        return res
-            .status(status)
-            .send(JSON.stringify(data, null, 4));
-    };
-
     const branding = {
         tool: "Nick-Beta-Ka-Tool",
-        developer: "Seong Je Gium",
+        wrapper_developer: "Seong Je Gium",
         channel: "https://t.me/black_hats_Op",
         owner: "https://t.me/SeongEra"
     };
+
+    function send(status, data) {
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Cache-Control", "no-store");
+
+        return res.status(status).send(
+            JSON.stringify(data, null, 4)
+        );
+    }
 
     if (req.method !== "GET") {
         return send(405, {
             success: false,
             ...branding,
-            error: "Only GET requests are supported."
+            error: "Method not allowed."
         });
     }
 
     const q = req.query.q;
 
-    if (!q || typeof q !== "string") {
-        return send(400, {
-            success: false,
+    if (!q) {
+        return send(200, {
+            success: true,
+            status: "Online",
             ...branding,
-            error: "Missing query parameter.",
-            usage: "/api?q=YOUR_URL"
+            version: "1.0.0",
+            usage: "/api?q=YOUR_URL",
+            notice: "Use only with authorized links."
         });
     }
 
     try {
+        if (typeof q !== "string") {
+            throw new Error("Invalid query");
+        }
+
         const url = new URL(q);
 
         if (!["http:", "https:"].includes(url.protocol)) {
@@ -47,7 +50,7 @@ export default async function handler(req, res) {
         return send(400, {
             success: false,
             ...branding,
-            error: "Please provide a valid HTTP or HTTPS URL."
+            error: "Invalid URL."
         });
     }
 
@@ -58,7 +61,7 @@ export default async function handler(req, res) {
             return send(500, {
                 success: false,
                 ...branding,
-                error: "Server configuration incomplete."
+                error: "UPSTREAM_API_KEY is missing."
             });
         }
 
@@ -67,4 +70,8 @@ export default async function handler(req, res) {
         );
 
         upstream.searchParams.set("tool", "nick-bypass");
-        upstream.searchParams
+        upstream.searchParams.set("key", key);
+        upstream.searchParams.set("q", q);
+
+        const response = await fetch(upstream, {
+            method
