@@ -1,8 +1,14 @@
 export default async function handler(req, res) {
     const send = (status, data) => {
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader(
+            "Content-Type",
+            "application/json; charset=utf-8"
+        );
         res.setHeader("Cache-Control", "no-store");
-        return res.status(status).send(JSON.stringify(data, null, 4));
+
+        return res
+            .status(status)
+            .send(JSON.stringify(data, null, 4));
     };
 
     const branding = {
@@ -61,36 +67,4 @@ export default async function handler(req, res) {
         );
 
         upstream.searchParams.set("tool", "nick-bypass");
-        upstream.searchParams.set("key", key);
-        upstream.searchParams.set("q", q);
-
-        const response = await fetch(upstream, {
-            signal: AbortSignal.timeout(20000)
-        });
-
-        const data = await response.json();
-
-        const {
-            developer: provider,
-            key: hiddenKey,
-            tool: originalTool,
-            query: originalQuery,
-            success,
-            ...remaining
-        } = data;
-
-        return send(response.status, {
-            success,
-            ...branding,
-            provider: provider?.name || "Altaf",
-            ...remaining
-        });
-
-    } catch (error) {
-        return send(502, {
-            success: false,
-            ...branding,
-            error: "Upstream API unavailable."
-        });
-    }
-}
+        upstream.searchParams
