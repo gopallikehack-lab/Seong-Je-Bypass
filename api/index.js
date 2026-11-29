@@ -73,11 +73,14 @@ export default async function handler(req, res) {
         const data = await response.json();
 
         const {
-            key: hiddenKey,
-            tool: originalTool,
-            query: originalQuery,
-            ...result
-        } = data;
+    key: hiddenKey,
+    tool: originalTool,
+    query: originalQuery,
+    notice,
+    developer,
+    provider,
+    ...result
+} = data;
 
         return send(response.status, {
             ...branding,
