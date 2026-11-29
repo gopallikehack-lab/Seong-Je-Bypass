@@ -1,0 +1,10 @@
+{
+    "name": "nick-beta-ka-tool",
+    "version": "1.0.0",
+    "description": "Nick-Beta-Ka-Tool API",
+    "type": "module",
+    "private": true,
+    "engines": {
+        "node": "22.x"
+    }
+}
