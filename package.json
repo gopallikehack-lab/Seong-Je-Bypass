@@ -1,9 +1,9 @@
 {
     "name": "nick-beta-ka-tool",
     "version": "1.0.0",
-    "description": "Nick-Beta-Ka-Tool API",
-    "type": "module",
+    "description": "Nick-Beta-Ka-Tool API Wrapper",
     "private": true,
+    "type": "module",
     "engines": {
         "node": "22.x"
     }
